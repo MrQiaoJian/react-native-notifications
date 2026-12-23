@@ -433,17 +433,6 @@ export default function App() {
         </View>
 
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>平台差异说明（鸿蒙）</Text>
-          <Text style={styles.note}>
-            · 前台通知展示的 completion 机制（finishPresentingNotification 等 3 个 finish 方法）鸿蒙无对应能力，为空实现；{'\n'}
-            · abandonPermissions 鸿蒙不能程序化撤销授权，语义为跳转系统通知设置页；{'\n'}
-            · Push token（remoteNotificationsRegistered/pushKitRegistered）依赖 AGC 开通推送与真机环境，未开通时走 registrationFailed 事件（1000900012 等），本地通知不受影响；{'\n'}
-            · appNotificationSettingsLinked 为 iOS 专属事件，鸿蒙不会派发；{'\n'}
-            · getBadgeCount 在 API 22 以下设备返回最近一次 setBadgeCount 的记录值。
-          </Text>
-        </View>
-
-        <View style={styles.card}>
           <Text style={styles.cardTitle}>事件日志（最新在前）</Text>
           <ScrollView style={styles.logScroll}>
             {log.map((entry, index) => (

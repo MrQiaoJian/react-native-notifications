@@ -4,13 +4,15 @@
   <h1 align="center"> <code>@react-native-ohos/react-native-notifications</code> </h1>
 </p>
 
+**English** | [简体中文](./README.md)
+
 This project is based on [react-native-notifications](https://github.com/wix/react-native-notifications).
 
 The version correspondence details are as follows:
 
 | Name | Version(Npm Address) | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | Source code address |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| @react-native-ohos/react-native-notifications | [~ 5.1.1](https://www.npmjs.com/package/@react-native-ohos/react-native-notifications) | [GitHub Releases](https://github.com/react-native-oh-library/react-native-notifications/releases) | 0.72+ | Yes | API12+ | 5.1.0 | [master](https://github.com/react-native-oh-library/react-native-notifications/tree/master) |
+| @react-native-ohos/react-native-notifications | [~ 5.1.1](https://www.npmjs.com/package/@react-native-ohos/react-native-notifications) | [GitHub Releases](https://github.com/react-native-oh-library/react-native-notifications/releases) | 0.72/0.77/0.82/0.84/0.86 | Partially(0.72/0.82/0.84/0.86) | API12+ | 5.1.0 | [master](https://github.com/react-native-oh-library/react-native-notifications/tree/master) |
 
 ## Introduction
 
@@ -37,9 +39,9 @@ yarn add @react-native-ohos/react-native-notifications
 
 |                                      | Supported Autolink | Supported RN Version |
 |--------------------------------------|--------------------|----------------------|
-| ~ 5.1.1                         | partially(0.72/0.82/0.84) | 0.72/0.77/0.82/0.84  |
+| ~ 5.1.1                         | Partially(0.72/0.82/0.84/0.86) | 0.72/0.77/0.82/0.84/0.86 |
 
-Projects using Autolink need to be configured according to this document, Autolink framework guide: https://gitcode.com/CPF-RN/ohos_react_native/blob/main/docs/en/02-development/02-development-guide/autolinking.md
+Projects using Autolink need to be configured according to this document, Autolink framework guide: https://atomgit.com/CPF-RN/ohos_react_native/blob/main/docs/en/02-development/02-development-guide/autolinking.md .
 
 If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
 
@@ -48,18 +50,18 @@ If the version you are using supports Autolink and the project has integrated Au
 
 Open the `harmony` directory of the OpenHarmony project in DevEco Studio.
 
-> [!TIP] This module is a TurboModule; the Package needs to be registered on both the C++ side and the ArkTS side.
-
 ### 1. Overrides RN SDK
 
 To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
 
-For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/doccenter-deveco-studio/ide-oh-package-json5#section13977152601510).
 
 ```json
 {
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
+    "@rnoh/react-native-openharmony": "file:../../node_modules/@react-native-oh/react-native-harmony/react_native_openharmony.har" // a locally available HAR package
+    // "@rnoh/react-native-openharmony": "~0.82.18" // ohpm version
+    // "@rnoh/react-native-openharmony" : "file:../../node_modules/@react-native-oh/react-native-harmony" // source code directory
   }
 }
 ```
@@ -181,6 +183,7 @@ This document is verified based on the following versions:
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.84.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+5. RNOH: 0.86.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ### Permission Requirements
 
@@ -301,6 +304,8 @@ const styles = StyleSheet.create({
 
 **Register remote notifications**
 
+Example code: [example/App.tsx](./example/App.tsx)
+
 ```tsx
 Notifications.registerRemoteNotifications();
 Notifications.events().registerRemoteNotificationsRegistered((event) => {
@@ -311,6 +316,8 @@ Notifications.events().registerRemoteNotificationsRegistered((event) => {
 Remote push uses Push Kit: the `requestEnableNotification` system authorization dialog is shown first, then the push token is obtained (requires Push Service enabled on AGC and a signed real device; on failure `remoteNotificationsRegistrationFailed` is dispatched, and local notifications are not affected).
 
 **Post a local notification**
+
+Example code: [example/App.tsx](./example/App.tsx)
 
 ```tsx
 Notifications.postLocalNotification(
@@ -330,6 +337,8 @@ Notifications.postLocalNotification(
 
 **Listen for notification events**
 
+Example code: [example/App.tsx](./example/App.tsx)
+
 ```tsx
 Notifications.events().registerNotificationOpened((notification, completion, actionResponse) => {
   // actionResponse.text carries the text input from an action button
@@ -340,34 +349,34 @@ Notifications.events().registerNotificationOpened((notification, completion, act
 
 ## Available APIs
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+> [!TIP] The "Platform" column indicates the platform where the properties are supported in the original third-party library.
 
-> [!TIP] If the value of **OpenHarmony Platform Support** is **yes**, it means that the OpenHarmony platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+> [!TIP] If the value of "OpenHarmony Platform Support" is "Yes", it means that the OpenHarmony platform supports this property; "No" means the opposite; "Partially" means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 ### API
 
-| Name | Parameter Type | Return Value | Platform | OpenHarmony Platform Support | Description |
-| --- | --- | --- | --- | --- | --- |
-| registerRemoteNotifications | options?: NotificationPermissionOptions | void | All | Yes | Register remote notifications: request notification authorization and obtain the push token once authorized. |
-| postLocalNotification | notification: Notification, id?: number | number | All | Yes | Post a local notification. |
-| cancelLocalNotification | notificationId: number | void | All | Yes | Cancel the local notification with the given id. |
-| cancelAllLocalNotifications | None | void | iOS | Yes | Cancel all local notifications. |
-| getInitialNotification | None | Promise<Notification \| undefined> | All | Yes | Get the cold-start notification (consumed once). |
-| setCategories | categories: NotificationCategory[] | void | iOS | partially | Register notification categories to configure action buttons for notifications (at most 2 buttons per notification on OpenHarmony). |
-| setNotificationChannel | channel: NotificationChannel | void | Android | partially | Set the notification channel (on OpenHarmony only `importance` is mapped to the notification slot type; fine-grained fields do not take effect). |
-| isRegisteredForRemoteNotifications | None | Promise<boolean> | All | Yes | Query whether remote notifications are enabled. |
-| checkPermissions | None | Promise<NotificationPermissions> | All | partially | Query notification permission details (on OpenHarmony all permission items are mapped to the app-level notification switch). |
-| getDeliveredNotifications | None | Promise<Notification[]> | All | Yes | Query notifications displayed in the notification panel. |
-| removeDeliveredNotifications | identifiers: string[] | void | All | Yes | Remove the specified delivered notifications from the notification panel. |
-| removeAllDeliveredNotifications | None | void | All | Yes | Remove all delivered notifications from the notification panel. |
-| refreshToken | None | void | Android | Yes | Refresh the push token. |
-| abandonPermissions | None | void | iOS | partially | Abandon notification authorization (programmatic revocation is not supported on OpenHarmony; jumps to the app's notification settings page, API 13+). |
-| registerPushKit | None | void | iOS | Yes | Register PushKit to obtain the token. |
-| getBadgeCount | None | Promise<number> | iOS | partially | Read the app badge count (actually read on OpenHarmony API 22+; on lower versions returns the value recorded by the last `setBadgeCount`). |
-| setBadgeCount | count: number | void | iOS | Yes | Set the app badge count. |
-| finishPresentingNotification | notificationId: string, options: Object | void | iOS | No | Finish presenting a foreground notification (no foreground presentation interception point on OpenHarmony; empty implementation). |
-| finishHandlingAction | notificationId: string | void | iOS | No | Finish handling a foreground action button (no corresponding callback point on OpenHarmony; empty implementation). |
-| finishHandlingBackgroundAction | notificationId: string, backgroundFetchResult: string | void | iOS | No | Finish handling a background action (no corresponding callback point on OpenHarmony; empty implementation). |
+| Name | Type | Parameter Type | Return Value | Required | Platform | OpenHarmony Platform Support | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| registerRemoteNotifications | function | options?: NotificationPermissionOptions | void | No | All | Yes | Register remote notifications: request notification authorization and obtain the push token once authorized. |
+| postLocalNotification | function | notification: Notification, id?: number | number | Yes | All | Yes | Post a local notification. |
+| cancelLocalNotification | function | notificationId: number | void | Yes | All | Yes | Cancel the local notification with the given id. |
+| cancelAllLocalNotifications | function | None | void | No | iOS | Yes | Cancel all local notifications. |
+| getInitialNotification | function | None | Promise<Notification \| undefined> | No | All | Yes | Get the cold-start notification (consumed once). |
+| setCategories | function | categories: NotificationCategory[] | void | Yes | iOS | Partially | Register notification categories to configure action buttons for notifications (at most 2 buttons per notification on OpenHarmony). |
+| setNotificationChannel | function | channel: NotificationChannel | void | Yes | Android | Partially | Set the notification channel (on OpenHarmony only `importance` is mapped to the notification slot type; fine-grained fields do not take effect). |
+| isRegisteredForRemoteNotifications | function | None | Promise<boolean> | No | All | Yes | Query whether remote notifications are enabled. |
+| checkPermissions | function | None | Promise<NotificationPermissions> | No | All | Partially | Query notification permission details (on OpenHarmony all permission items are mapped to the app-level notification switch). |
+| getDeliveredNotifications | function | None | Promise<Notification[]> | No | All | Yes | Query notifications displayed in the notification panel. |
+| removeDeliveredNotifications | function | identifiers: string[] | void | Yes | All | Yes | Remove the specified delivered notifications from the notification panel. |
+| removeAllDeliveredNotifications | function | None | void | No | All | Yes | Remove all delivered notifications from the notification panel. |
+| refreshToken | function | None | void | No | Android | Yes | Refresh the push token. |
+| abandonPermissions | function | None | void | No | iOS | Partially | Abandon notification authorization (programmatic revocation is not supported on OpenHarmony; jumps to the app's notification settings page, API 13+). |
+| registerPushKit | function | None | void | No | iOS | Yes | Register PushKit to obtain the token. |
+| getBadgeCount | function | None | Promise<number> | No | iOS | Partially | Read the app badge count (actually read on OpenHarmony API 22+; on lower versions returns the value recorded by the last `setBadgeCount`). |
+| setBadgeCount | function | count: number | void | Yes | iOS | Yes | Set the app badge count. |
+| finishPresentingNotification | function | notificationId: string, options: Object | void | Yes | iOS | No | Finish presenting a foreground notification (no foreground presentation interception point on OpenHarmony; empty implementation). |
+| finishHandlingAction | function | notificationId: string | void | Yes | iOS | No | Finish handling a foreground action button (no corresponding callback point on OpenHarmony; empty implementation). |
+| finishHandlingBackgroundAction | function | notificationId: string, backgroundFetchResult: string | void | Yes | iOS | No | Finish handling a background action (no corresponding callback point on OpenHarmony; empty implementation). |
 
 ### Events
 
@@ -376,7 +385,7 @@ Notifications.events().registerNotificationOpened((notification, completion, act
 | remoteNotificationsRegistered | event: { deviceToken } | All | Yes | Remote notifications registered successfully; returns the deviceToken. |
 | remoteNotificationsRegistrationFailed | event: RegistrationError(code/domain/localizedDescription) | All | Yes | Remote notification registration failed; returns error information. |
 | remoteNotificationsRegistrationDenied | None | All | Yes | Notification authorization denied by the user. |
-| notificationReceived | notification: Notification | All | partially | Notification received while the app is in the foreground (on OpenHarmony triggered only by Push Kit transparent messages). |
+| notificationReceived | notification: Notification | All | Partially | Notification received while the app is in the foreground (on OpenHarmony triggered only by Push Kit transparent messages). |
 | notificationReceivedBackground | notification: Notification | All | No | Notification received while the app is in the background (not triggered while the app is in the background on OpenHarmony). |
 | notificationOpened | notification, completion, actionResponse? | All | Yes | The user tapped a notification or an action button (text input is returned via `actionResponse.text`). |
 | pushKitRegistered | event: { pushKitToken } | iOS | Yes | PushKit registered successfully; returns the token. |
@@ -424,6 +433,7 @@ None
 │    └─ specs                  # Codegen type files
 │    └─ interfaces             # Type files
 ├── example                    # Example project
+├── jest                       # jest test
 ├── README.md                  # Chinese installation and usage guide
 ├── README_en.md               # English installation and usage guide
 ```

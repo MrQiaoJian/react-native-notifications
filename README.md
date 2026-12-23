@@ -1,6 +1,10 @@
+> 文档模板：v0.4.2
+
 <p align="center">
   <h1 align="center"> <code>@react-native-ohos/react-native-notifications</code> </h1>
 </p>
+
+[English](./README_en.md) | **简体中文**
 
 本项目基于 [react-native-notifications](https://github.com/wix/react-native-notifications) 开发。
 
@@ -8,7 +12,7 @@
 
 | 三方库名称 | 三方库版本（npm地址） | 发布信息 | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | 源码地址 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| @react-native-ohos/react-native-notifications | [~ 5.1.1](https://www.npmjs.com/package/@react-native-ohos/react-native-notifications) | [GitHub Releases](https://github.com/react-native-oh-library/react-native-notifications/releases) | 0.72/0.77/0.82/0.84 | partially(0.72/0.82/0.84) | API12+ | 5.1.0 | [master](https://github.com/react-native-oh-library/react-native-notifications/tree/master) |
+| @react-native-ohos/react-native-notifications | [~ 5.1.1](https://www.npmjs.com/package/@react-native-ohos/react-native-notifications) | [GitHub Releases](https://github.com/react-native-oh-library/react-native-notifications/releases) | 0.72/0.77/0.82/0.84/0.86 | 部分支持(0.72/0.82/0.84/0.86) | API12+ | 5.1.0 | [master](https://github.com/react-native-oh-library/react-native-notifications/tree/master) |
 
 ## 简介
 
@@ -35,9 +39,9 @@ yarn add @react-native-ohos/react-native-notifications
 
 |                                     | 是否支持Autolink | RN框架版本 |
 |--------------------------------------|----------------|-----------|
-| ~ 5.1.1  | partially(0.72/0.82/0.84)   |  0.72/0.77/0.82/0.84     |
+| ~ 5.1.1  | 部分支持(0.72/0.82/0.84/0.86)   |  0.72/0.77/0.82/0.84/0.86     |
 
-使用 Autolink 的工程需要根据该文档配置，Autolink 框架指导文档：https://gitcode.com/CPF-RN/ohos_react_native/blob/main/docs/zh-cn/02-开发/02-开发指南/Autolinking.md   
+使用 Autolink 的工程需要根据该文档配置，Autolink 框架指导文档：https://atomgit.com/CPF-RN/ohos_react_native/blob/main/docs/zh-cn/02-开发/02-开发指南/Autolinking.md 。
 
 如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过 ManualLink 配置。
 
@@ -50,12 +54,14 @@ yarn add @react-native-ohos/react-native-notifications
 
 为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
 
-关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)。
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/doccenter-deveco-studio/ide-oh-package-json5#section13977152601510)。
 
 ```json
 {
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
+    "@rnoh/react-native-openharmony": "file:../../node_modules/@react-native-oh/react-native-harmony/react_native_openharmony.har" // 指向本地 har 包的路径
+    // "@rnoh/react-native-openharmony": "~0.82.18" // ohpm 在线版本
+    // "@rnoh/react-native-openharmony" : "file:../../node_modules/@react-native-oh/react-native-harmony" // 指向源码路径
   }
 }
 ```
@@ -176,6 +182,7 @@ ohpm install
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.84.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+5. RNOH: 0.86.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ### 权限要求
 
@@ -198,7 +205,7 @@ rawfile 路径：`entry/src/main/resources/rawfile`。
 
 > [!TIP] 当前三方库所有版本均已实现版本隔离，支持在 `API12+` 工程编译，及 `API12+` ROM 运行。
 
-> [!TIP] 以下功能依赖特定版本的 API，使用 `低于指定API版本的工程编译` 或 `低于指定API版本的ROM运行` 均可能导致部分功能受限。
+> [!TIP] 以下功能依赖特定版本的 API，使用 `低于指定 API 版本的工程编译` 或 `低于指定 API 版本的 ROM 运行` 均可能导致部分功能受限。
 
 1. `getBadgeCount` 的真实读取依赖 `getBadgeNumber`（API 22+ 接口），低于 API 22 的 ROM 上返回最近一次 `setBadgeCount` 的记录值。
 2. `abandonPermissions` 跳转本应用通知设置页依赖 `openNotificationSettings`（API 13+），低于 API 13 的 ROM 上无跳转能力。
@@ -294,6 +301,8 @@ const styles = StyleSheet.create({
 
 **注册远程通知**
 
+示例代码：[example/App.tsx](./example/App.tsx)
+
 ```tsx
 Notifications.registerRemoteNotifications();
 Notifications.events().registerRemoteNotificationsRegistered((event) => {
@@ -304,6 +313,8 @@ Notifications.events().registerRemoteNotificationsRegistered((event) => {
 远程推送走 Push Kit：先经 `requestEnableNotification` 弹系统授权框，再获取 Push token（需 AGC 开通推送服务 + 真机签名；失败派发 `remoteNotificationsRegistrationFailed`，本地通知不受影响）。
 
 **发布本地通知**
+
+示例代码：[example/App.tsx](./example/App.tsx)
 
 ```tsx
 Notifications.postLocalNotification(
@@ -323,6 +334,8 @@ Notifications.postLocalNotification(
 
 **监听通知事件**
 
+示例代码：[example/App.tsx](./example/App.tsx)
+
 ```tsx
 Notifications.events().registerNotificationOpened((notification, completion, actionResponse) => {
   // actionResponse.text 为行动按钮 textInput 的输入回传
@@ -335,32 +348,32 @@ Notifications.events().registerNotificationOpened((notification, completion, act
 
 > [!TIP] "平台"列表示该属性在原三方库上支持的平台。
 
-> [!TIP] "OpenHarmony平台支持"列为 "是" 表示 OpenHarmony 平台支持该属性；"否" 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+> [!TIP] "OpenHarmony平台支持"列为 "是" 表示 OpenHarmony 平台支持该属性；"否" 则表示不支持；"部分支持" 表示仅实现了功能的一部分。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 ### API
 
-| 名称 | 参数类型 | 返回值 | 平台 | OpenHarmony平台支持 | 描述 |
-| --- | --- | --- | --- | --- | --- |
-| registerRemoteNotifications | options?: NotificationPermissionOptions | void | All | 是 | 注册远程通知：申请通知授权，授权成功后获取推送 token。 |
-| postLocalNotification | notification: Notification, id?: number | number | All | 是 | 发布本地通知。 |
-| cancelLocalNotification | notificationId: number | void | All | 是 | 取消指定 id 的本地通知。 |
-| cancelAllLocalNotifications | 无 | void | iOS | 是 | 取消全部本地通知。 |
-| getInitialNotification | 无 | Promise<Notification \| undefined> | All | 是 | 获取冷启动通知（一次性消费）。 |
-| setCategories | categories: NotificationCategory[] | void | iOS | partially | 注册通知类别，为通知配置行动按钮（鸿蒙每条通知最多 2 个按钮）。 |
-| setNotificationChannel | channel: NotificationChannel | void | Android | partially | 设置通知渠道（鸿蒙仅 importance 映射通知槽类型，细粒度字段不生效。） |
-| isRegisteredForRemoteNotifications | 无 | Promise<boolean> | All | 是 | 查询远程通知是否已启用。 |
-| checkPermissions | 无 | Promise<NotificationPermissions> | All | partially | 查询通知权限详情（鸿蒙各权限项统一映射应用级通知开关）。 |
-| getDeliveredNotifications | 无 | Promise<Notification[]> | All | 是 | 查询通知栏内已展示的通知。 |
-| removeDeliveredNotifications | identifiers: string[] | void | All | 是 | 从通知栏移除指定已展示的通知。 |
-| removeAllDeliveredNotifications | 无 | void | All | 是 | 从通知栏移除全部已展示的通知。 |
-| refreshToken | 无 | void | Android | 是 | 刷新推送 token。 |
-| abandonPermissions | 无 | void | iOS | partially | 撤销通知授权（鸿蒙不支持程序化撤销，跳转本应用通知设置页 API 13+）。 |
-| registerPushKit | 无 | void | iOS | 是 | 注册 PushKit 获取 token。 |
-| getBadgeCount | 无 | Promise<number> | iOS | partially | 读取应用角标数（鸿蒙API 22+ 真实读取，低版本返回最近一次 setBadgeCount 的记录值）。 |
-| setBadgeCount | count: number | void | iOS | 是 | 设置应用角标数。 |
-| finishPresentingNotification | notificationId: string, options: Object | void | iOS | 否 | 完成前台通知的展示（鸿蒙无前台展示拦截点，空实现）。 |
-| finishHandlingAction | notificationId: string | void | iOS | 否 | 完成前台行动按钮的处理（鸿蒙无对应回调点，空实现）。 |
-| finishHandlingBackgroundAction | notificationId: string, backgroundFetchResult: string | void | iOS | 否 | 完成后台行动的处理（鸿蒙无对应回调点，空实现）。 |
+| 名称 | 类型 | 参数类型 | 返回值 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| registerRemoteNotifications | function | options?: NotificationPermissionOptions | void | 否 | All | 是 | 注册远程通知：申请通知授权，授权成功后获取推送 token。 |
+| postLocalNotification | function | notification: Notification, id?: number | number | 是 | All | 是 | 发布本地通知。 |
+| cancelLocalNotification | function | notificationId: number | void | 是 | All | 是 | 取消指定 id 的本地通知。 |
+| cancelAllLocalNotifications | function | 无 | void | 否 | iOS | 是 | 取消全部本地通知。 |
+| getInitialNotification | function | 无 | Promise<Notification \| undefined> | 否 | All | 是 | 获取冷启动通知（一次性消费）。 |
+| setCategories | function | categories: NotificationCategory[] | void | 是 | iOS | partially | 注册通知类别，为通知配置行动按钮（鸿蒙每条通知最多 2 个按钮）。 |
+| setNotificationChannel | function | channel: NotificationChannel | void | 是 | Android | partially | 设置通知渠道（鸿蒙仅 importance 映射通知槽类型，细粒度字段不生效。） |
+| isRegisteredForRemoteNotifications | function | 无 | Promise<boolean> | 否 | All | 是 | 查询远程通知是否已启用。 |
+| checkPermissions | function | 无 | Promise<NotificationPermissions> | 否 | All | partially | 查询通知权限详情（鸿蒙各权限项统一映射应用级通知开关）。 |
+| getDeliveredNotifications | function | 无 | Promise<Notification[]> | 否 | All | 是 | 查询通知栏内已展示的通知。 |
+| removeDeliveredNotifications | function | identifiers: string[] | void | 是 | All | 是 | 从通知栏移除指定已展示的通知。 |
+| removeAllDeliveredNotifications | function | 无 | void | 否 | All | 是 | 从通知栏移除全部已展示的通知。 |
+| refreshToken | function | 无 | void | 否 | Android | 是 | 刷新推送 token。 |
+| abandonPermissions | function | 无 | void | 否 | iOS | partially | 撤销通知授权（鸿蒙不支持程序化撤销，跳转本应用通知设置页 API 13+）。 |
+| registerPushKit | function | 无 | void | 否 | iOS | 是 | 注册 PushKit 获取 token。 |
+| getBadgeCount | function | 无 | Promise<number> | 否 | iOS | partially | 读取应用角标数（鸿蒙API 22+ 真实读取，低版本返回最近一次 setBadgeCount 的记录值）。 |
+| setBadgeCount | function | count: number | void | 是 | iOS | 是 | 设置应用角标数。 |
+| finishPresentingNotification | function | notificationId: string, options: Object | void | 是 | iOS | 否 | 完成前台通知的展示（鸿蒙无前台展示拦截点，空实现）。 |
+| finishHandlingAction | function | notificationId: string | void | 是 | iOS | 否 | 完成前台行动按钮的处理（鸿蒙无对应回调点，空实现）。 |
+| finishHandlingBackgroundAction | function | notificationId: string, backgroundFetchResult: string | void | 是 | iOS | 否 | 完成后台行动的处理（鸿蒙无对应回调点，空实现）。 |
 
 ### 事件
 
@@ -417,6 +430,7 @@ Notifications.events().registerNotificationOpened((notification, completion, act
 │    └─ specs                  # codegen 类型文件
 │    └─ interfaces             # 类型文件
 ├── example                    # 示例工程
+├── jest                       # jest测试
 ├── README.md                  # 中文安装使用方法
 ├── README_en.md               # 英文安装使用方法
 ```
