@@ -12,12 +12,12 @@ export default class EntryAbility extends RNAbility {
     return 'pages/Index';
   }
 
-  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
+  onCreate(want: Want) {
     // Push Kit 回调注册要求在 onCreate 内同步完成（不能放在异步方法之后）
     RNNotificationsBridge.getInstance().attachAbility(this);
     // 冷启动通知暂存（用户从通知点击进入，等待 JS getInitialNotification 消费）
     RNNotificationsBridge.getInstance().handleOnCreate(want);
-    super.onCreate(want, launchParam);
+    super.onCreate(want);
   }
 
   onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam) {
